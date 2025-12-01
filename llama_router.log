@@ -1,0 +1,2 @@
+nohup: 입력 무시
+nohup: './build/bin/llama-server' 명령 실행 실패: 그런 파일이나 디렉터리가 없습니다

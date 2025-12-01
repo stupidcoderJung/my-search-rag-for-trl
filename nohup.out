@@ -1,0 +1,68 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py", line 40, in <module>
+    from vllm.config import VllmConfig
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/vllm/config/__init__.py", line 17, in <module>
+    from vllm.config.model import (
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/vllm/config/model.py", line 24, in <module>
+    from vllm.transformers_utils.config import (
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/vllm/transformers_utils/config.py", line 28, in <module>
+    from transformers.models.auto.image_processing_auto import get_image_processor_config
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/transformers/models/auto/image_processing_auto.py", line 28, in <module>
+    from ...image_processing_utils_fast import BaseImageProcessorFast
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/transformers/image_processing_utils_fast.py", line 43, in <module>
+    from .processing_utils import Unpack
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/transformers/processing_utils.py", line 75, in <module>
+    from .modeling_utils import PreTrainedAudioTokenizerBase
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 70, in <module>
+    from .loss.loss_utils import LOSS_MAPPING
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/transformers/loss/loss_utils.py", line 21, in <module>
+    from .loss_d_fine import DFineForObjectDetectionLoss
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/transformers/loss/loss_d_fine.py", line 21, in <module>
+    from .loss_for_object_detection import (
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py", line 28, in <module>
+    from scipy.optimize import linear_sum_assignment
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/scipy/optimize/__init__.py", line 422, in <module>
+    from ._optimize import *
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 34, in <module>
+    from scipy.linalg import cholesky, issymmetric, LinAlgError
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/scipy/linalg/__init__.py", line 204, in <module>
+    from ._cythonized_array_utils import *
+  File "scipy/linalg/_cythonized_array_utils.pyx", line 11, in init scipy.linalg._cythonized_array_utils
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 14, in <module>
+    from scipy._lib._array_api import (Array, array_namespace, is_lazy_array,
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/scipy/_lib/_array_api.py", line 25, in <module>
+    from scipy._lib.array_api_compat import (
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/scipy/_lib/array_api_compat/numpy/__init__.py", line 4, in <module>
+    from numpy import *  # noqa: F403  # pyright: ignore[reportWildcardImportFromLibrary]
+    ^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1410, in _handle_fromlist
+  File "<frozen importlib._bootstrap>", line 1412, in _handle_fromlist
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/numpy/__init__.py", line 361, in __getattr__
+    import numpy.f2py as f2py
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/numpy/f2py/__init__.py", line 18, in <module>
+    from . import f2py2e
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/numpy/f2py/f2py2e.py", line 19, in <module>
+    from . import crackfortran
+  File "/home/love-lee/serving_exam/.venv/lib/python3.12/site-packages/numpy/f2py/crackfortran.py", line 693, in <module>
+    crackline_bind_1 = re.compile(r'\s*(?P<bind>\b[a-z]+\w*\b)\s*=.*', re.I)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/re/__init__.py", line 228, in compile
+    return _compile(pattern, flags)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/re/__init__.py", line 307, in _compile
+    p = _compiler.compile(pattern, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/re/_compiler.py", line 749, in compile
+    code = _code(p, flags)
+           ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/re/_compiler.py", line 579, in _code
+    _compile_info(code, p, flags)
+  File "/usr/lib/python3.12/re/_compiler.py", line 530, in _compile_info
+    charset = _get_charset_prefix(pattern, flags)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/re/_compiler.py", line 467, in _get_charset_prefix
+    def _get_charset_prefix(pattern, flags):
+    
+KeyboardInterrupt
