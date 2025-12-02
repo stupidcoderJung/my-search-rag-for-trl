@@ -3,10 +3,26 @@ ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
 ggml_cuda_init: found 1 CUDA devices:
   Device 0: NVIDIA GeForce RTX 4080 SUPER, compute capability 8.9, VMM: yes
 * Host huggingface.co:443 was resolved.
-* IPv6: 2600:9000:2855:b400:17:b174:6d00:93a1, 2600:9000:2855:6e00:17:b174:6d00:93a1, 2600:9000:2855:e800:17:b174:6d00:93a1, 2600:9000:2855:de00:17:b174:6d00:93a1, 2600:9000:2855:8800:17:b174:6d00:93a1, 2600:9000:2855:b600:17:b174:6d00:93a1, 2600:9000:2855:cc00:17:b174:6d00:93a1, 2600:9000:2855:1e00:17:b174:6d00:93a1
-* IPv4: 3.168.178.31, 3.168.178.122, 3.168.178.101, 3.168.178.58
-*   Trying 3.168.178.31:443...
-* Connected to huggingface.co (3.168.178.31) port 443
+* IPv6: 2600:9000:2855:9e00:17:b174:6d00:93a1, 2600:9000:2855:3c00:17:b174:6d00:93a1, 2600:9000:2855:e200:17:b174:6d00:93a1, 2600:9000:2855:c800:17:b174:6d00:93a1, 2600:9000:2855:fa00:17:b174:6d00:93a1, 2600:9000:2855:a000:17:b174:6d00:93a1, 2600:9000:2855:b000:17:b174:6d00:93a1, 2600:9000:2855:be00:17:b174:6d00:93a1
+* IPv4: 3.168.178.101, 3.168.178.31, 3.168.178.58, 3.168.178.122
+*   Trying 3.168.178.101:443...
+*   Trying [2600:9000:2855:9e00:17:b174:6d00:93a1]:443...
+* Immediate connect fail for 2600:9000:2855:9e00:17:b174:6d00:93a1: Network is unreachable
+*   Trying [2600:9000:2855:3c00:17:b174:6d00:93a1]:443...
+* Immediate connect fail for 2600:9000:2855:3c00:17:b174:6d00:93a1: Network is unreachable
+*   Trying [2600:9000:2855:e200:17:b174:6d00:93a1]:443...
+* Immediate connect fail for 2600:9000:2855:e200:17:b174:6d00:93a1: Network is unreachable
+*   Trying [2600:9000:2855:c800:17:b174:6d00:93a1]:443...
+* Immediate connect fail for 2600:9000:2855:c800:17:b174:6d00:93a1: Network is unreachable
+*   Trying [2600:9000:2855:fa00:17:b174:6d00:93a1]:443...
+* Immediate connect fail for 2600:9000:2855:fa00:17:b174:6d00:93a1: Network is unreachable
+*   Trying [2600:9000:2855:a000:17:b174:6d00:93a1]:443...
+* Immediate connect fail for 2600:9000:2855:a000:17:b174:6d00:93a1: Network is unreachable
+*   Trying [2600:9000:2855:b000:17:b174:6d00:93a1]:443...
+* Immediate connect fail for 2600:9000:2855:b000:17:b174:6d00:93a1: Network is unreachable
+*   Trying [2600:9000:2855:be00:17:b174:6d00:93a1]:443...
+* Immediate connect fail for 2600:9000:2855:be00:17:b174:6d00:93a1: Network is unreachable
+* Connected to huggingface.co (3.168.178.101) port 443
 * ALPN: curl offers h2,http/1.1
 *  CAfile: /etc/ssl/certs/ca-certificates.crt
 *  CApath: /etc/ssl/certs
@@ -38,11 +54,11 @@ Accept: application/json
 < HTTP/2 200 
 < content-type: application/json; charset=utf-8
 < content-length: 982
-< date: Sun, 30 Nov 2025 12:03:34 GMT
+< date: Tue, 02 Dec 2025 01:31:06 GMT
 < etag: W/"3d6-8OV7EQR4UNi2xPRR+V2vljbJlKM"
 < x-powered-by: huggingface-moon
-< x-request-id: Root=1-692c3296-53bce5c96cb4b89315e4bf53
-< ratelimit: "pages";r=99;t=262
+< x-request-id: Root=1-692e415a-1f5916f5354562961c536856
+< ratelimit: "pages";r=98;t=110
 < ratelimit-policy: "fixed window";"pages";q=100;w=300
 < cross-origin-opener-policy: same-origin
 < referrer-policy: strict-origin-when-cross-origin
@@ -51,9 +67,9 @@ Accept: application/json
 < vary: Origin
 < access-control-expose-headers: X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash
 < x-cache: Miss from cloudfront
-< via: 1.1 cd59529676cd6614aefd1a455d902808.cloudfront.net (CloudFront)
+< via: 1.1 e1162a2a3f39fecec69b0ad3786d9cd8.cloudfront.net (CloudFront)
 < x-amz-cf-pop: ICN57-P5
-< x-amz-cf-id: eqKMNfCr-lfQJvbZpTyrJea3fSC_9Lwx1_S7SuNtVt9mSnXkIei9_g==
+< x-amz-cf-id: -XovLi7uRt45fWrUMoI-olxra3LNaBuAU_N6VZ-Qv-ViaXIijkC5MA==
 < 
 * Connection #0 to host huggingface.co left intact
 common_download_file_single_online: using cached file: /home/love-lee/.cache/llama.cpp/unsloth_Qwen3-0.6B-GGUF_Qwen3-0.6B-UD-Q4_K_XL.gguf
@@ -67,7 +83,7 @@ init: using 15 threads for HTTP server
 start: binding port with default address family
 main: loading model
 srv    load_model: loading model '/home/love-lee/.cache/llama.cpp/unsloth_Qwen3-0.6B-GGUF_Qwen3-0.6B-UD-Q4_K_XL.gguf'
-llama_model_load_from_file_impl: using device CUDA0 (NVIDIA GeForce RTX 4080 SUPER) (0000:01:00.0) - 15571 MiB free
+llama_model_load_from_file_impl: using device CUDA0 (NVIDIA GeForce RTX 4080 SUPER) (0000:01:00.0) - 15577 MiB free
 llama_model_loader: loaded meta data with 32 key-value pairs and 310 tensors from /home/love-lee/.cache/llama.cpp/unsloth_Qwen3-0.6B-GGUF_Qwen3-0.6B-UD-Q4_K_XL.gguf (version GGUF V3 (latest))
 llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
 llama_model_loader: - kv   0:                       general.architecture str              = qwen3
@@ -335,39 +351,82 @@ srv  params_from_: Chat format: Hermes 2 Pro
 slot get_availabl: id  3 | task -1 | selected slot by LRU, t_last = -1
 slot launch_slot_: id  3 | task -1 | sampler chain: logits -> logit-bias -> penalties -> dry -> top-n-sigma -> top-k -> typical -> top-p -> min-p -> xtc -> temp-ext -> dist 
 slot launch_slot_: id  3 | task 0 | processing task
-slot update_slots: id  3 | task 0 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 566
+slot update_slots: id  3 | task 0 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 139
 slot update_slots: id  3 | task 0 | n_tokens = 0, memory_seq_rm [0, end)
-slot update_slots: id  3 | task 0 | prompt processing progress, n_tokens = 566, batch.n_tokens = 566, progress = 1.000000
-slot update_slots: id  3 | task 0 | prompt done, n_tokens = 566, batch.n_tokens = 566
+slot update_slots: id  3 | task 0 | prompt processing progress, n_tokens = 139, batch.n_tokens = 139, progress = 1.000000
+slot update_slots: id  3 | task 0 | prompt done, n_tokens = 139, batch.n_tokens = 139
 slot print_timing: id  3 | task 0 | 
-prompt eval time =      65.52 ms /   566 tokens (    0.12 ms per token,  8639.24 tokens per second)
-       eval time =    3234.71 ms /   303 tokens (   10.68 ms per token,    93.67 tokens per second)
-      total time =    3300.22 ms /   869 tokens
-slot      release: id  3 | task 0 | stop processing: n_tokens = 868, truncated = 0
+prompt eval time =      18.71 ms /   139 tokens (    0.13 ms per token,  7430.37 tokens per second)
+       eval time =     266.30 ms /   159 tokens (    1.67 ms per token,   597.07 tokens per second)
+      total time =     285.01 ms /   298 tokens
+slot      release: id  3 | task 0 | stop processing: n_tokens = 297, truncated = 0
 srv  update_slots: all slots are idle
 srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200
 srv  params_from_: Chat format: Hermes 2 Pro
-slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.373 (> 0.100 thold), f_keep = 0.162
+slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.939 (> 0.100 thold), f_keep = 0.414
 srv  get_availabl: updating prompt cache
-srv   prompt_save:  - saving prompt with length 868, total state size = 94.948 MiB
-srv          load:  - looking for better prompt, base f_keep = 0.162, sim = 0.373
-srv        update:  - cache state: 1 prompts, 94.948 MiB (limits: 8192.000 MiB, 2048 tokens, 74889 est)
-srv        update:    - prompt 0x6051ca919ef0:     868 tokens, checkpoints:  0,    94.948 MiB
-srv  get_availabl: prompt cache update took 86.50 ms
+srv   prompt_save:  - saving prompt with length 297, total state size = 32.488 MiB
+srv          load:  - looking for better prompt, base f_keep = 0.414, sim = 0.939
+srv        update:  - cache state: 1 prompts, 32.488 MiB (limits: 8192.000 MiB, 2048 tokens, 74888 est)
+srv        update:    - prompt 0x5fb0b92a9880:     297 tokens, checkpoints:  0,    32.488 MiB
+srv  get_availabl: prompt cache update took 15.97 ms
 slot launch_slot_: id  3 | task -1 | sampler chain: logits -> logit-bias -> penalties -> dry -> top-n-sigma -> top-k -> typical -> top-p -> min-p -> xtc -> temp-ext -> dist 
-slot launch_slot_: id  3 | task 304 | processing task
-slot update_slots: id  3 | task 304 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 378
-slot update_slots: id  3 | task 304 | n_tokens = 141, memory_seq_rm [141, end)
-slot update_slots: id  3 | task 304 | prompt processing progress, n_tokens = 378, batch.n_tokens = 237, progress = 1.000000
-slot update_slots: id  3 | task 304 | prompt done, n_tokens = 378, batch.n_tokens = 237
-slot print_timing: id  3 | task 304 | 
-prompt eval time =      24.39 ms /   237 tokens (    0.10 ms per token,  9719.09 tokens per second)
-       eval time =    3579.86 ms /   338 tokens (   10.59 ms per token,    94.42 tokens per second)
-      total time =    3604.24 ms /   575 tokens
-slot      release: id  3 | task 304 | stop processing: n_tokens = 715, truncated = 0
+slot launch_slot_: id  3 | task 160 | processing task
+slot update_slots: id  3 | task 160 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 131
+slot update_slots: id  3 | task 160 | n_tokens = 123, memory_seq_rm [123, end)
+slot update_slots: id  3 | task 160 | prompt processing progress, n_tokens = 131, batch.n_tokens = 8, progress = 1.000000
+slot update_slots: id  3 | task 160 | prompt done, n_tokens = 131, batch.n_tokens = 8
+slot print_timing: id  3 | task 160 | 
+prompt eval time =      18.27 ms /     8 tokens (    2.28 ms per token,   437.80 tokens per second)
+       eval time =     865.62 ms /   311 tokens (    2.78 ms per token,   359.28 tokens per second)
+      total time =     883.89 ms /   319 tokens
+slot      release: id  3 | task 160 | stop processing: n_tokens = 441, truncated = 0
 srv  update_slots: all slots are idle
 srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200
-srv    operator(): operator(): cleaning up before exit...
-llama_memory_breakdown_print: | memory breakdown [MiB]     | total   free    self   model   context   compute    unaccounted |
-llama_memory_breakdown_print: |   - CUDA0 (RTX 4080 SUPER) | 15934 = 4710 + ( 905 =   380 +     224 +     300) +       10318 |
-llama_memory_breakdown_print: |   - Host                   |                  127 =   121 +       0 +       6                |
+srv  params_from_: Chat format: Hermes 2 Pro
+slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 1.000 (> 0.100 thold), f_keep = 0.297
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 441, total state size = 48.240 MiB
+srv          load:  - looking for better prompt, base f_keep = 0.297, sim = 1.000
+srv        update:  - cache state: 2 prompts, 80.729 MiB (limits: 8192.000 MiB, 2048 tokens, 74889 est)
+srv        update:    - prompt 0x5fb0b92a9880:     297 tokens, checkpoints:  0,    32.488 MiB
+srv        update:    - prompt 0x5fb0bb71b000:     441 tokens, checkpoints:  0,    48.240 MiB
+srv  get_availabl: prompt cache update took 25.90 ms
+slot launch_slot_: id  3 | task -1 | sampler chain: logits -> logit-bias -> penalties -> dry -> top-n-sigma -> top-k -> typical -> top-p -> min-p -> xtc -> temp-ext -> dist 
+slot launch_slot_: id  3 | task 472 | processing task
+slot update_slots: id  3 | task 472 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 131
+slot update_slots: id  3 | task 472 | need to evaluate at least 1 token for each active slot (n_past = 131, task.n_tokens() = 131)
+slot update_slots: id  3 | task 472 | n_past was set to 130
+slot update_slots: id  3 | task 472 | n_tokens = 130, memory_seq_rm [130, end)
+slot update_slots: id  3 | task 472 | prompt processing progress, n_tokens = 131, batch.n_tokens = 1, progress = 1.000000
+slot update_slots: id  3 | task 472 | prompt done, n_tokens = 131, batch.n_tokens = 1
+slot print_timing: id  3 | task 472 | 
+prompt eval time =       7.92 ms /     1 tokens (    7.92 ms per token,   126.21 tokens per second)
+       eval time =    2038.23 ms /   993 tokens (    2.05 ms per token,   487.19 tokens per second)
+      total time =    2046.15 ms /   994 tokens
+slot      release: id  3 | task 472 | stop processing: n_tokens = 1123, truncated = 0
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200
+srv  params_from_: Chat format: Hermes 2 Pro
+slot get_availabl: id  3 | task -1 | selected slot by LCP similarity, sim_best = 0.322 (> 0.100 thold), f_keep = 0.110
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 1123, total state size = 122.842 MiB
+srv          load:  - looking for better prompt, base f_keep = 0.110, sim = 0.322
+srv        update:  - cache state: 3 prompts, 203.570 MiB (limits: 8192.000 MiB, 2048 tokens, 74889 est)
+srv        update:    - prompt 0x5fb0b92a9880:     297 tokens, checkpoints:  0,    32.488 MiB
+srv        update:    - prompt 0x5fb0bb71b000:     441 tokens, checkpoints:  0,    48.240 MiB
+srv        update:    - prompt 0x5fb0bb2d4660:    1123 tokens, checkpoints:  0,   122.842 MiB
+srv  get_availabl: prompt cache update took 69.38 ms
+slot launch_slot_: id  3 | task -1 | sampler chain: logits -> logit-bias -> penalties -> dry -> top-n-sigma -> top-k -> typical -> top-p -> min-p -> xtc -> temp-ext -> dist 
+slot launch_slot_: id  3 | task 1466 | processing task
+slot update_slots: id  3 | task 1466 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 382
+slot update_slots: id  3 | task 1466 | n_tokens = 123, memory_seq_rm [123, end)
+slot update_slots: id  3 | task 1466 | prompt processing progress, n_tokens = 382, batch.n_tokens = 259, progress = 1.000000
+slot update_slots: id  3 | task 1466 | prompt done, n_tokens = 382, batch.n_tokens = 259
+slot print_timing: id  3 | task 1466 | 
+prompt eval time =      18.42 ms /   259 tokens (    0.07 ms per token, 14062.33 tokens per second)
+       eval time =     515.54 ms /   187 tokens (    2.76 ms per token,   362.73 tokens per second)
+      total time =     533.96 ms /   446 tokens
+slot      release: id  3 | task 1466 | stop processing: n_tokens = 568, truncated = 0
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /v1/chat/completions 127.0.0.1 200

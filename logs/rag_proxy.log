@@ -1,4 +1,4 @@
-INFO:     Started server process [49189]
+INFO:     Started server process [85005]
 INFO:     Waiting for application startup.
 `torch_dtype` is deprecated! Use `dtype` instead!
 `torch_dtype` is deprecated! Use `dtype` instead!
@@ -17,238 +17,334 @@ flash_attn is not installed. Using PyTorch native attention implementation.
 flash_attn is not installed. Using PyTorch native attention implementation.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
-[21:03:34] 🚀 STARTUP Loading Reranker Model: jinaai/jina-reranker-v2-base-multilingual
-[21:03:34] ⚙️  DEVICE Running on: CUDA
-[21:03:37] ✅ SUCCESS Reranker Loaded Successfully!
-[21:04:12] 📥 REQUEST Incoming request for model: whatever
-[21:04:12] 🤔 INTENT Analyzing user intent with 8B model...
-[21:04:38] 💭 RAW 8B Output: <think>
-Okay, let's break this down. The user is asking about the evaluation of the recent college e...
-[21:04:38] 🧠 REASON Okay, let's break this down. The user is asking about the evaluation of the recent college entrance exam, which is called "수능" in Korean. The conversation history shows that the user is inquiring about the assessment of this exam.
-
-First, I need to determine if this requires external information. Since the user is asking for an evaluation, which likely refers to the performance of students or the difficulty level of the exam, this would typically require up-to-date information. However, the user's question is in Korean, and the exam in question is the Korean college entrance exam, which is a significant event. 
-
-The user might be looking for an analysis of how students performed, any changes in the exam's difficulty, or expert opinions on the results. Since the exam just occurred, there might not be enough data yet, but there could be reports or analyses available. 
-
-I need to check if there's a need to search for recent evaluations or analyses of the exam. The keywords here would be "수능" (college entrance exam), "평가" (evaluation), and possibly the year or specific details if the user is referring to a particular year's exam. 
-
-However, the user's question is quite general. Without specific details, the answer might be based on general knowledge about the exam's typical evaluation processes. But since the user is asking for an evaluation, which could involve current data, it's safer to assume that some external information might be needed. 
-
-Wait, but the user is asking for an evaluation, which could be a general question. If the assistant has access to general knowledge about how such exams are evaluated, it might not need to search. However, if the evaluation refers to recent results or specific metrics, then a search would be necessary. 
-
-In this case, the user's question is in Korean, and the assistant is likely expected to provide an answer based on general knowledge or current data. Since the exam is recent, there might be available information on the evaluation. Therefore, the assistant might need to search for the latest evaluations or analyses of the recent college entrance exam.
-[21:04:38] ✅ DECISION SEARCH REQUIRED
-[21:04:38] 📝 QUERY GEN Generating queries with Positive (8B) & Negative (0.6B) models...
-[21:04:44] 💾 DPO LOG Saved (Prompt, Chosen, Rejected) triplet.
-[21:04:44] 🤖 POSITIVE 8B Output: <think>
-Okay, the user is asking about the evaluation of the recent college entrance exam, which is called "수능" in Korean. The rules say that if the topic is related to Korea, generate queries in Korean. So I need to create search queries in Korean. The examples show that they use specific keywords rather than full sentences. For instance, "아이폰 16 출시일" instead of a full sentence. 
-
-First, I should identify the main keywords. The main topic is the evaluation of the college entrance exam. So the keywords would be "수능" and "평가". Maybe also include the year if necessary, but the user didn't specify a year, so it's better to keep it general. 
-
-The examples also show that they use both Korean and English versions. For example, "젠슨황 이재용 만남" and "Jensen Huang Lee Jae-yong meeting". So I should create two queries: one in Korean and one in English. 
-
-Wait, the user's question is in Korean, but the examples show that sometimes the queries are in Korean and sometimes in English. The rules say to generate queries in Korean if the topic is related to Korea. So the first query should be in Korean, and the second in English. 
-
-So for the college entrance exam evaluation, the Korean query would be "수능 평가" and the English query would be "college entrance exam evaluation". But maybe there are more specific keywords. For example, if the evaluation includes student performance, maybe "수능 성적 평가" or "수능 문제 평가". But the user's question is general, so sticking to the main keywords is better. 
-
-Alternatively, maybe include terms like "분석" (analysis) or "결과" (results). But the user's question is about evaluation, so "평가" is the key. 
-
-So the two queries would be: 
-
-Query: 수능 평가
-Query: college entrance exam evaluation
-
-But maybe the user wants more specific terms. For example, if the evaluation is about the difficulty level, maybe "수능 난이도 평가" or "수능 문제 분석". But without more context, it's safer to stick with the general terms. 
-
-Another angle: the evaluation could be about the overall performance of students, so "수능 성적 평가" or "수능 결과 분석". But again, the user's question is about evaluation, so "평가" is the main keyword. 
-
-I think the best approach is to use the main keywords "수능" and "평가" in both languages. So the queries would be:
-
-Query: 수능 평가
-Query: college entrance exam evaluation
-
-That's straightforward and follows the examples given. The user might be looking for general information on how the exam was evaluated, so these queries should cover that.
+Retrying request to /chat/completions in 0.377280 seconds
+Retrying request to /chat/completions in 0.949548 seconds
+Intent Analysis Error: Connection error.
+Retrying request to /chat/completions in 0.427469 seconds
+Retrying request to /chat/completions in 0.812981 seconds
+Model Qwen/Qwen3-8B-AWQ failed: Connection error.
+discarding data: None
+Connection pool is full, discarding connection: gemini.google. Connection pool size: 1
+Connection pool is full, discarding connection: gemini.google. Connection pool size: 1
+Connection pool is full, discarding connection: www.dbpia.co.kr. Connection pool size: 1
+Redirecting https://search.ebscohost.com/login.aspx?direct=true&profile=ehost&scope=site&authtype=crawler&jrnl=22344772&AN=181962561&h=4QzMxlz9WNxmc9BdNonCWBjvqmRPoe83Juibh%2B%2FnQKBGAgux53cs5EmKJHQ3Fgi4dbMRlST3E8tqdbOnTvycQg%3D%3D&crl=c -> https://logon.ebsco.zone:443/api/dispatcher/oauth/authorize?client_id=awgycIx57MrwnDQ5h4Ue6yCVEP0r5Mt9&grant_type=authorization_code&scope=openid+email+affiliation&redirect_uri=https%3a%2f%2fsearch.ebscohost.com%2fwebauth%2fPromptedCallback.aspx&response_mode=query&response_type=code&acr_values=cookie+ip+url+crawler&state=Aw356yC9T46wQ93lsq40FxDDM11ktKYA7pKPaWNUlNEHmmAV-G6tQXrzaEh8z-AbpeP9CPR0uCr-dQqoQbTieFQ5smIZ9pcu16dHbAOOMJKCdFyCJL60nDjmJ3p8-VzPWxh9xZGjWxEVJJo5HlIMajpGW_N5AetFdhTTuE727ei-AjR-gnxKxOpIOvBFRnY5-7-0FXzzje3sTwfbRtgjXT904ctBkCZhL81Sk0VeVRCMzlIIOsKxcIeeNJsx_vWyzwPjuq4tfhzfbUB8sebavlDRjNA9Sbij7vBIaCT7nJREEgmvEzkGtCu2bqYwX7O6zq0DIPW6OvrqMbltgQZKvXTSC8vyKkI5zLbkvJLanUUSKznY6f1UMdNiEPuyqxi9Wcotd-B-HY9O5BFWM3n-wdrHk6XEEo7U8ur08h9BwENX94WAraJRoxenFuPsP0l9MhVZCs_wcsffVFast3tUn5q0GPrnRywG58ddR7FAH4dJeapuxTpbl5peAv_1icTbFgW9wrJD9pwW2-Mgn5LnAgdAKg3hThv2L7wxSjY5MtKFTg&login_hint=profid:ehost,an:181962561,crl:c&reqId=f0d8162e-b7fa-4e2e-8681-d042527b5cd1
+Redirecting https://logon.ebsco.zone:443/api/dispatcher/oauth/authorize?client_id=awgycIx57MrwnDQ5h4Ue6yCVEP0r5Mt9&grant_type=authorization_code&scope=openid+email+affiliation&redirect_uri=https%3a%2f%2fsearch.ebscohost.com%2fwebauth%2fPromptedCallback.aspx&response_mode=query&response_type=code&acr_values=cookie+ip+url+crawler&state=Aw356yC9T46wQ93lsq40FxDDM11ktKYA7pKPaWNUlNEHmmAV-G6tQXrzaEh8z-AbpeP9CPR0uCr-dQqoQbTieFQ5smIZ9pcu16dHbAOOMJKCdFyCJL60nDjmJ3p8-VzPWxh9xZGjWxEVJJo5HlIMajpGW_N5AetFdhTTuE727ei-AjR-gnxKxOpIOvBFRnY5-7-0FXzzje3sTwfbRtgjXT904ctBkCZhL81Sk0VeVRCMzlIIOsKxcIeeNJsx_vWyzwPjuq4tfhzfbUB8sebavlDRjNA9Sbij7vBIaCT7nJREEgmvEzkGtCu2bqYwX7O6zq0DIPW6OvrqMbltgQZKvXTSC8vyKkI5zLbkvJLanUUSKznY6f1UMdNiEPuyqxi9Wcotd-B-HY9O5BFWM3n-wdrHk6XEEo7U8ur08h9BwENX94WAraJRoxenFuPsP0l9MhVZCs_wcsffVFast3tUn5q0GPrnRywG58ddR7FAH4dJeapuxTpbl5peAv_1icTbFgW9wrJD9pwW2-Mgn5LnAgdAKg3hThv2L7wxSjY5MtKFTg&login_hint=profid:ehost,an:181962561,crl:c&reqId=f0d8162e-b7fa-4e2e-8681-d042527b5cd1 -> https://logon.ebsco.zone/api/dispatcher/continue?acr_values=ip+url+crawler&login_hint=crl%3Ac%2Cprofid%3Aehost%2Can%3A181962561%2CprofId%3Aehost
+not a 200 response: 400 for URL https://search.ebscohost.com/login.aspx?direct=true&profile=ehost&scope=site&authtype=crawler&jrnl=22344772&AN=181962561&h=4QzMxlz9WNxmc9BdNonCWBjvqmRPoe83Juibh%2B%2FnQKBGAgux53cs5EmKJHQ3Fgi4dbMRlST3E8tqdbOnTvycQg%3D%3D&crl=c
+download error: https://repository.kli.re.kr/bitstream/2021.oak/11854/2/%EB%85%B8%EB%8F%99%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC_%EC%A0%9C25%EA%B6%8C_%EC%A0%9C3%ED%98%B8_6.pdf HTTPSConnectionPool(host='repository.kli.re.kr', port=443): Max retries exceeded with url: /bitstream/2021.oak/11854/2/%EB%85%B8%EB%8F%99%EC%A0%95%EC%B1%85%EC%97%B0%EA%B5%AC_%EC%A0%9C25%EA%B6%8C_%EC%A0%9C3%ED%98%B8_6.pdf (Caused by ResponseError('too many 503 error responses'))
+[10:31:07] 🚀 STARTUP Loading Reranker Model: jinaai/jina-reranker-v2-base-multilingual
+[10:31:07] ⚙️  DEVICE Running on: CUDA
+[10:31:09] ✅ SUCCESS Reranker Loaded Successfully!
+[10:31:25] 📥 REQUEST Incoming request for model: test-model
+[10:31:25] 🤔 INTENT Analyzing user intent with 8B model...
+[10:31:26] 📝 QUERY GEN Generating queries with Positive (8B) & Negative (0.6B) models...
+[10:31:28] 🤖 POSITIVE 8B Output: 
+[10:31:28] 📋 PARSED Queries: []
+[10:31:28] 🔎 SEARCH Executing SearXNG for: ['Gemini 3 Pro의 주요 특징에 대해 알려주세요']
+[10:31:29] 📦 SEARCH Found 13 unique candidates (after dedup).
+[10:31:29] 📋 RAW RESULTS Top 5 search results:
+[10:31:29]    [1] Google에서 제공하는 일상용 AI 어시스턴트인 Gemini에 대해 …... | https://gemini.google/kr/about/?hl=ko
+[10:31:29]    [2] 구글챗GPT 제미나이 사용법 총정 : 네이버 블로그... | https://blog.naver.com/techallday/224037222073
+[10:31:29]    [3] 폰 안의 AI 어시스턴트, Gemini | Android... | https://www.android.com/intl/ko_kr/ai/gemini/
+[10:31:29]    [4] 구글 제미나이(Gemini) 사용법, 종류, 출시일 (지금 바로 무료 사용)... | https://haruit.tistory.com/entry/google-gemini
+[10:31:29]    [5] Learn about Gemini, the everyday AI assistant from Google... | https://gemini.google/about/
+[10:31:29] ⚖️  RERANK 1 1차 리랭킹 (snippet): 13 candidates → Top 10
+[10:31:29] 📊 SCORES 1 Top 10 Scores: ['-1.3320', '-1.3584', '-1.4502', '-1.7451', '-1.7578', '-1.8926', '-1.8955', '-1.9072', '-1.9570', '-1.9707']
+[10:31:29] 🏆 RERANKED 1 Top 10 documents (snippet-based):
+[10:31:29]    [1] Score: -1.3320 | Learn about Gemini, the everyday AI assistant from...
+[10:31:29]    [2] Score: -1.3584 | Google에서 제공하는 일상용 AI 어시스턴트인 Gemini에 대해 …...
+[10:31:29]    [3] Score: -1.4502 | Gemini (인공지능 모델) - 나무위키...
+[10:31:29]    [4] Score: -1.7451 | 생성형 인공지능을 활용한 3D 모델 생성 성능 비교 연구...
+[10:31:29]    [5] Score: -1.7578 | 몬스터 기획의 요소를 활용한 생성형 AI 성능 비교....
+[10:31:29]    [6] Score: -1.8926 | 구글챗GPT 제미나이 사용법 총정 : 네이버 블로그...
+[10:31:29]    [7] Score: -1.8955 | 노코드 AI 프롬프팅 심리상담챗봇 개발...
+[10:31:29]    [8] Score: -1.9072 | Gemini Deep Research - 나만의 조사 어시스턴트...
+[10:31:29]    [9] Score: -1.9570 | 구글 제미나이(Gemini) 사용법, 종류, 출시일 (지금 바로 무료 사용)...
+[10:31:29]    [10] Score: -1.9707 | RAG-LLM 기반 KLIPS 지식 챗봇 개발...
+[10:31:29] 🕷️  SCRAPE Scraping Top 10 pages...
+[10:31:59] 📝 SCRAPING Content quality check:
+[10:31:59]    [1] ✅ SCRAPED (1951 chars) | Learn about Gemini, the everyday AI assi...
+[10:31:59]    [2] ✅ SCRAPED (1951 chars) | Google에서 제공하는 일상용 AI 어시스턴트인 Gemini에 대해 …...
+[10:31:59]    [3] ✅ SCRAPED (1325 chars) | Gemini (인공지능 모델) - 나무위키...
+[10:31:59]    [4] ✅ SCRAPED (728 chars) | 생성형 인공지능을 활용한 3D 모델 생성 성능 비교 연구...
+[10:31:59]    [5] ⚠️ FAILED (using snippet) | 몬스터 기획의 요소를 활용한 생성형 AI 성능 비교....
+[10:31:59]    [6] ⚠️ FAILED (using snippet) | 구글챗GPT 제미나이 사용법 총정 : 네이버 블로그...
+[10:31:59]    [7] ✅ SCRAPED (1599 chars) | 노코드 AI 프롬프팅 심리상담챗봇 개발...
+[10:31:59]    [8] ✅ SCRAPED (3000 chars) | Gemini Deep Research - 나만의 조사 어시스턴트...
+[10:31:59]    [9] ✅ SCRAPED (3000 chars) | 구글 제미나이(Gemini) 사용법, 종류, 출시일 (지금 바로 무료 사...
+[10:31:59]    [10] ⚠️ FAILED (using snippet) | RAG-LLM 기반 KLIPS 지식 챗봇 개발...
+[10:31:59] ✅ SCRAPE DONE 10 documents ready for 2nd reranking
+[10:31:59] ⚖️  RERANK 2 2차 리랭킹 (본문): 10 candidates → Top 3
+[10:31:59] 📊 SCORES 2 Top 3 Final Scores: ['-0.1130', '-0.3071', '-1.0732']
+[10:31:59] 🏆 FINAL Top 3 documents (content-based):
+[10:31:59]    [1] Score: -0.1130 | Learn about Gemini, the everyday AI assistant from...
+[10:31:59]         URL: https://gemini.google/about/
+[10:31:59]    [2] Score: -0.3071 | Google에서 제공하는 일상용 AI 어시스턴트인 Gemini에 대해 …...
+[10:31:59]         URL: https://gemini.google/kr/about/?hl=ko
+[10:31:59]    [3] Score: -1.0732 | Gemini (인공지능 모델) - 나무위키...
+[10:31:59]         URL: https://namu.wiki/w/Gemini(%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%20%EB%AA%A8%EB%8D%B8)
+[10:31:59] 📊 FINAL CONTEXT Total context length: 5586 characters
+[10:31:59] ⏱️  TIMING Intent: 1.41s | Query: 1.24s | Search: 31.68s | Total Prep: 34.33s
+[10:31:59] 📤 GENERATE Calling Main LLM for final response...
+[10:32:07] 🏁 DONE Response sent. Length: 2032
+INFO:     127.0.0.1:53048 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+discarding data: None
+not a 200 response: 403 for URL https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=9781&sca=%EB%9F%B0%EB%8D%98
+Connection pool is full, discarding connection: www.hanintel.com. Connection pool size: 1
+not a 200 response: 403 for URL https://www.hanintel.com/en/bnb
+Connection pool is full, discarding connection: www.hanintel.com. Connection pool size: 1
+not a 200 response: 403 for URL https://www.hanintel.com/
+Connection pool is full, discarding connection: www.hanintel.com. Connection pool size: 1
+not a 200 response: 403 for URL https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=7634&sca=%EB%9F%B0%EB%8D%98
+Connection pool is full, discarding connection: www.hanintel.com. Connection pool size: 1
+not a 200 response: 403 for URL https://www.hanintel.com/mobile/guesthouse/list?marea=8
+[10:38:15] 📥 REQUEST Incoming request for model: test-model
+[10:38:15] 🤔 INTENT Analyzing user intent with 8B model...
+[10:38:38] 💭 RAW 8B Output: <think>
 </think>
 
-Query: 수능 평가  
-Query: college entrance exam evaluation  
-Query: 수능 성적 분석
-[21:04:44] 📋 PARSED Queries: ['수능 평가', 'college entrance exam evaluation', '수능 성적 분석']
-[21:04:44] 🔎 SEARCH Executing SearXNG for: ['수능 평가', 'college entrance exam evaluation', '수능 성적 분석']
-[21:04:46] 📦 SEARCH Found 27 unique candidates (after dedup).
-[21:04:46] 📋 RAW RESULTS Top 5 search results:
-[21:04:46]    [1] 수능... | https://www.suneung.re.kr/
-[21:04:46]    [2] 대학수학능력시험 - 나무위키... | https://namu.wiki/w/%EB%8C%80%ED%95%99%EC%88%98%ED%95%99%EB%8A%A5%EB%A0%A5%EC%8B%9C%ED%97%98
-[21:04:46]    [3] 이의제기 쏟아진 수능…평가원, 오늘 최종 정답 발표 - 중앙일보... | https://www.joongang.co.kr/article/25384833
-[21:04:46]    [4] EBSi | 역대 등급컷/오답률... | https://www.ebsi.co.kr/ebs/xip/xipa/retrievePastGrdCutWrongAnswerRate.ebs?tab=1
-[21:04:46]    [5] 2026 수능등급컷 원점수 (예상등급컷과 총평) : 네이버 블로그... | https://blog.naver.com/ssooj/224085347251
-[21:04:46] ⚖️  RERANK 1 1차 리랭킹 (snippet): 27 candidates → Top 10
-[21:04:46] 📊 SCORES 1 Top 10 Scores: ['-0.7944', '-0.8027', '-0.9058', '-0.9141', '-0.9775', '-1.0215', '-1.0479', '-1.0830', '-1.1045', '-1.2031']
-[21:04:46] 🏆 RERANKED 1 Top 10 documents (snippet-based):
-[21:04:46]    [1] Score: -0.7944 | 임태희 교육감 “수능 영어 듣기 평가 폐지해야”...
-[21:04:46]    [2] Score: -0.8027 | 2026 수능 가채점 분석 결과 발표 …국․수․영․탐구 전년보다 체감 난도 높아...
-[21:04:46]    [3] Score: -0.9058 | 이의제기 쏟아진 수능…평가원, 오늘 최종 정답 발표 - 중앙일보...
-[21:04:46]    [4] Score: -0.9141 | 정답 확정 하루 앞두고 수능 국어 '시끌'…평가 체계 검토 목소리도...
-[21:04:46]    [5] Score: -0.9775 | 임태희 "수능 영어 듣기평가 실효성 의문…조속히 폐지해야"...
-[21:04:46]    [6] Score: -1.0215 | 임태희 경기교육감 "수능 영어 듣기 평가 폐지 시급…대입 제도 개선 추진"...
-[21:04:46]    [7] Score: -1.0479 | 광주시교육청, 수능 가채점 분석결과 발표…“참고 자료로만 활용”...
-[21:04:46]    [8] Score: -1.0830 | 수능 국어 ‘17번 칸트’·영어 ‘24번’ 정답 이의신청 모두 인정 ......
-[21:04:46]    [9] Score: -1.1045 | 중국 語文 교과의 成語 교육 현황 및 국어과 한자성어 교육에의 시사점: 교육과정과 대입 시...
-[21:04:46]    [10] Score: -1.2031 | 2026 수능등급컷 원점수 (예상등급컷과 총평) : 네이버 블로그...
+</think>
+
+</think>
+
+</think>
+
+</think>
+
+</think>
+
+</think>
+
+</think>
+
+</think>
+
+</...
+[10:38:38] 🧠 REASON 
+[10:38:38] ✅ DECISION SEARCH REQUIRED
+[10:38:38] 📝 QUERY GEN Generating queries with Positive (8B) & Negative (0.6B) models...
+[10:38:38] 💾 DPO LOG Saved (Prompt, Chosen, Rejected) triplet.
+[10:38:38] 🤖 POSITIVE 8B Output: <think>
+
+</think>
+
+Query: 런던 올림픽 2012  
+Query: London Olympics 2012  
+Query: 2012 london olympics
+[10:38:38] 📋 PARSED Queries: ['런던 올림픽 2012', 'London Olympics 2012', '2012 london olympics']
+[10:38:38] 🔎 SEARCH Executing SearXNG for: ['런던 올림픽 2012', 'London Olympics 2012', '2012 london olympics']
+[10:38:41] 📦 SEARCH Found 30 unique candidates (after dedup).
+[10:38:41] 📋 RAW RESULTS Top 5 search results:
+[10:38:41]    [1] hanintel mobile... | https://www.hanintel.com/
+[10:38:41]    [2] [런던] [런던 여행준비] 런던 여행에 유용한 실용 회화 Tip!... | https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=7634&sca=%EB%9F%B0%EB%8D%98
+[10:38:41]    [3] 런던 지하철/버스정보 한 번에 정리하기... | https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=7510&sca=%EB%9F%B0%EB%8D%98&page=1
+[10:38:41]    [4] [런던] [런던] 런던 버킹엄 궁전 여행하기!... | https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=7661&sca=%EB%9F%B0%EB%8D%98
+[10:38:41]    [5] 영국 런던 4대 프리미어리그 홈구장 관람 및 티켓 구매 방법!... | https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=9781&sca=%EB%9F%B0%EB%8D%98
+[10:38:41] ⚖️  RERANK 1 1차 리랭킹 (snippet): 30 candidates → Top 10
+[10:38:41] 📊 SCORES 1 Top 10 Scores: ['-2.8145', '-2.9902', '-3.0957', '-3.1309', '-3.1875', '-3.1895', '-3.3164', '-3.3477', '-3.3789', '-3.3789']
+[10:38:41] 🏆 RERANKED 1 Top 10 documents (snippet-based):
+[10:38:41]    [1] Score: -2.8145 | 영국 런던 4대 프리미어리그 홈구장 관람 및 티켓 구매 방법!...
+[10:38:41]    [2] Score: -2.9902 | Hanintel 설레임으로 만나는 여행속 잠자리 - 전세계 게스트하우스 ......
+[10:38:41]    [3] Score: -3.0957 | I'm the real Mo Farah: Boy who was left behind in ...
+[10:38:41]    [4] Score: -3.1309 | hanintel mobile...
+[10:38:41]    [5] Score: -3.1875 | hanintel mobile...
+[10:38:41]    [6] Score: -3.1895 | '제 2 의 올림픽 찬가'로 수용된 베토벤< 환희의 송가...
+[10:38:41]    [7] Score: -3.3164 | Charlotte Dujardin's Olympic gold-winning horse Va...
+[10:38:41]    [8] Score: -3.3477 | London - Wikipedia...
+[10:38:41]    [9] Score: -3.3789 | [런던] [런던 여행준비] 런던 여행에 유용한 실용 회화 Tip!...
+[10:38:41]    [10] Score: -3.3789 | 브레이킹의 올림픽 도입 속성이 올림픽 태도, 시청의도에 미치는 영향 분석...
+[10:38:41] 🕷️  SCRAPE Scraping Top 10 pages...
+[10:38:42] 📝 SCRAPING Content quality check:
+[10:38:42]    [1] ⚠️ FAILED (using snippet) | 영국 런던 4대 프리미어리그 홈구장 관람 및 티켓 구매 방법!...
+[10:38:42]    [2] ⚠️ FAILED (using snippet) | Hanintel 설레임으로 만나는 여행속 잠자리 - 전세계 게스트하우스 ...
+[10:38:42]    [3] ✅ SCRAPED (3000 chars) | I'm the real Mo Farah: Boy who was left ...
+[10:38:42]    [4] ⚠️ FAILED (using snippet) | hanintel mobile...
+[10:38:42]    [5] ⚠️ FAILED (using snippet) | hanintel mobile...
+[10:38:42]    [6] ✅ SCRAPED (706 chars) | '제 2 의 올림픽 찬가'로 수용된 베토벤< 환희의 송가...
+[10:38:42]    [7] ⚠️ FAILED (using snippet) | Charlotte Dujardin's Olympic gold-winnin...
+[10:38:42]    [8] ✅ SCRAPED (3000 chars) | London - Wikipedia...
+[10:38:42]    [9] ⚠️ FAILED (using snippet) | [런던] [런던 여행준비] 런던 여행에 유용한 실용 회화 Tip!...
+[10:38:42]    [10] ⚠️ FAILED (using snippet) | 브레이킹의 올림픽 도입 속성이 올림픽 태도, 시청의도에 미치는 영향 분석...
+[10:38:42] ✅ SCRAPE DONE 10 documents ready for 2nd reranking
+[10:38:42] ⚖️  RERANK 2 2차 리랭킹 (본문): 10 candidates → Top 3
+[10:38:43] 📊 SCORES 2 Top 3 Final Scores: ['-2.8145', '-2.9902', '-3.1309']
+[10:38:43] 🏆 FINAL Top 3 documents (content-based):
+[10:38:43]    [1] Score: -2.8145 | 영국 런던 4대 프리미어리그 홈구장 관람 및 티켓 구매 방법!...
+[10:38:43]         URL: https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=9781&sca=%EB%9F%B0%EB%8D%98
+[10:38:43]    [2] Score: -2.9902 | Hanintel 설레임으로 만나는 여행속 잠자리 - 전세계 게스트하우스 ......
+[10:38:43]         URL: https://www.hanintel.com/en/bnb
+[10:38:43]    [3] Score: -3.1309 | hanintel mobile...
+[10:38:43]         URL: https://www.hanintel.com/mobile/guesthouse/list?marea=8
+[10:38:43] 📊 FINAL CONTEXT Total context length: 664 characters
+[10:38:43] ⏱️  TIMING Intent: 22.66s | Query: 0.90s | Search: 4.02s | Total Prep: 27.58s
+[10:38:43] 📤 GENERATE Calling Main LLM for final response...
+[10:38:45] 🏁 DONE Response sent. Length: 1077
+[10:39:04] 📥 REQUEST Incoming request for model: test-model
+[10:39:04] 🤔 INTENT Analyzing user intent with 8B model...
+[10:39:27] 💭 RAW 8B Output: <think>
+</think>
+
+</think>
+
+</think>
+
+</think>
+
+</think>
+
+</think>
+
+</think>
+
+</think>
+
+</think>
+
+</...
+[10:39:27] 🧠 REASON 
+[10:39:27] ✅ DECISION SEARCH REQUIRED
+[10:39:27] 📝 QUERY GEN Generating queries with Positive (8B) & Negative (0.6B) models...
+[10:39:29] 💾 DPO LOG Saved (Prompt, Chosen, Rejected) triplet.
+[10:39:29] 🤖 POSITIVE 8B Output: <think>
+
+</think>
+
+Query: 런던 올림픽 2012  
+Query: London Olympics 2012  
+Query: 2012 london olympics
+[10:39:29] 📋 PARSED Queries: ['런던 올림픽 2012', 'London Olympics 2012', '2012 london olympics']
+[10:39:29] 🔎 SEARCH Executing SearXNG for: ['런던 올림픽 2012', 'London Olympics 2012', '2012 london olympics']
+[10:39:31] 📦 SEARCH Found 30 unique candidates (after dedup).
+[10:39:31] 📋 RAW RESULTS Top 5 search results:
+[10:39:31]    [1] 2012 런던 올림픽 신아람 방불케 한 '0.7초 오심', 신한은행 주장 신지현도 속상함 드러냈다! WKBL... | https://www.sportalkorea.com/news/articleView.html?idxno=2025052909552778481
+[10:39:31]    [2] ‘신인감독’ 김연경, 이사장 자격으로 ‘리틀 김연경’ 손서연 만났다... | https://www.msn.com/ko-kr/sports/other/%EC%8B%A0%EC%9D%B8%EA%B0%90%EB%8F%85-%EA%B9%80%EC%97%B0%EA%B2%BD-%EC%9D%B4%EC%82%AC%EC%9E%A5-%EC%9E%90%EA%B2%A9%EC%9C%BC%EB%A1%9C-%EB%A6%AC%ED%8B%80-%EA%B9%80%EC%97%B0%EA%B2%BD-%EC%86%90%EC%84%9C%EC%97%B0-%EB%A7%8C%EB%82%AC%EB%8B%A4/ar-AA1Rr6Xo
+[10:39:31]    [3] hanintel mobile... | https://www.hanintel.com/
+[10:39:31]    [4] [런던] [런던 여행준비] 런던 여행에 유용한 실용 회화 Tip!... | https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=7634&sca=%EB%9F%B0%EB%8D%98
+[10:39:31]    [5] 런던 지하철/버스정보 한 번에 정리하기... | https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=7510&sca=%EB%9F%B0%EB%8D%98&page=1
+[10:39:31] ⚖️  RERANK 1 1차 리랭킹 (snippet): 30 candidates → Top 10
+[10:39:31] 📊 SCORES 1 Top 10 Scores: ['-2.8145', '-2.9902', '-3.0957', '-3.1309', '-3.1875', '-3.1895', '-3.3164', '-3.3477', '-3.3789', '-3.3789']
+[10:39:31] 🏆 RERANKED 1 Top 10 documents (snippet-based):
+[10:39:31]    [1] Score: -2.8145 | 영국 런던 4대 프리미어리그 홈구장 관람 및 티켓 구매 방법!...
+[10:39:31]    [2] Score: -2.9902 | Hanintel 설레임으로 만나는 여행속 잠자리 - 전세계 게스트하우스 ......
+[10:39:31]    [3] Score: -3.0957 | I'm the real Mo Farah: Boy who was left behind in ...
+[10:39:31]    [4] Score: -3.1309 | hanintel mobile...
+[10:39:31]    [5] Score: -3.1875 | hanintel mobile...
 discarding data: None
-Connection pool is full, discarding connection: www.fnnews.com. Connection pool size: 1
+not a 200 response: 403 for URL https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=9781&sca=%EB%9F%B0%EB%8D%98
+Connection pool is full, discarding connection: www.hanintel.com. Connection pool size: 1
+not a 200 response: 403 for URL https://www.hanintel.com/
+Connection pool is full, discarding connection: www.hanintel.com. Connection pool size: 1
+not a 200 response: 403 for URL https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=7634&sca=%EB%9F%B0%EB%8D%98
+Connection pool is full, discarding connection: www.hanintel.com. Connection pool size: 1
+not a 200 response: 403 for URL https://www.hanintel.com/mobile/guesthouse/list?marea=8
+Connection pool is full, discarding connection: www.hanintel.com. Connection pool size: 1
+not a 200 response: 403 for URL https://www.hanintel.com/en/bnb
+[10:39:31]    [6] Score: -3.1895 | '제 2 의 올림픽 찬가'로 수용된 베토벤< 환희의 송가...
+[10:39:31]    [7] Score: -3.3164 | Charlotte Dujardin's Olympic gold-winning horse Va...
+[10:39:31]    [8] Score: -3.3477 | London - Wikipedia...
+[10:39:31]    [9] Score: -3.3789 | [런던] [런던 여행준비] 런던 여행에 유용한 실용 회화 Tip!...
+[10:39:31]    [10] Score: -3.3789 | 브레이킹의 올림픽 도입 속성이 올림픽 태도, 시청의도에 미치는 영향 분석...
+[10:39:31] 🕷️  SCRAPE Scraping Top 10 pages...
+[10:39:32] 📝 SCRAPING Content quality check:
+[10:39:32]    [1] ⚠️ FAILED (using snippet) | 영국 런던 4대 프리미어리그 홈구장 관람 및 티켓 구매 방법!...
+[10:39:32]    [2] ⚠️ FAILED (using snippet) | Hanintel 설레임으로 만나는 여행속 잠자리 - 전세계 게스트하우스 ...
+[10:39:32]    [3] ✅ SCRAPED (3000 chars) | I'm the real Mo Farah: Boy who was left ...
+[10:39:32]    [4] ⚠️ FAILED (using snippet) | hanintel mobile...
+[10:39:32]    [5] ⚠️ FAILED (using snippet) | hanintel mobile...
+[10:39:32]    [6] ✅ SCRAPED (706 chars) | '제 2 의 올림픽 찬가'로 수용된 베토벤< 환희의 송가...
+[10:39:32]    [7] ⚠️ FAILED (using snippet) | Charlotte Dujardin's Olympic gold-winnin...
+[10:39:32]    [8] ✅ SCRAPED (3000 chars) | London - Wikipedia...
+[10:39:32]    [9] ⚠️ FAILED (using snippet) | [런던] [런던 여행준비] 런던 여행에 유용한 실용 회화 Tip!...
+[10:39:32]    [10] ⚠️ FAILED (using snippet) | 브레이킹의 올림픽 도입 속성이 올림픽 태도, 시청의도에 미치는 영향 분석...
+[10:39:32] ✅ SCRAPE DONE 10 documents ready for 2nd reranking
+[10:39:32] ⚖️  RERANK 2 2차 리랭킹 (본문): 10 candidates → Top 3
+[10:39:32] 📊 SCORES 2 Top 3 Final Scores: ['-2.8145', '-2.9902', '-3.1309']
+[10:39:32] 🏆 FINAL Top 3 documents (content-based):
+[10:39:32]    [1] Score: -2.8145 | 영국 런던 4대 프리미어리그 홈구장 관람 및 티켓 구매 방법!...
+[10:39:32]         URL: https://www.hanintel.com/boards/bbs/board.php?bo_table=journey_info&wr_id=9781&sca=%EB%9F%B0%EB%8D%98
+[10:39:32]    [2] Score: -2.9902 | Hanintel 설레임으로 만나는 여행속 잠자리 - 전세계 게스트하우스 ......
+[10:39:32]         URL: https://www.hanintel.com/en/bnb
+[10:39:32]    [3] Score: -3.1309 | hanintel mobile...
+[10:39:32]         URL: https://www.hanintel.com/mobile/guesthouse/list?marea=8
+[10:39:32] 📊 FINAL CONTEXT Total context length: 664 characters
+[10:39:32] ⏱️  TIMING Intent: 22.63s | Query: 2.08s | Search: 2.98s | Total Prep: 27.68s
+[10:39:32] 📤 GENERATE Calling Main LLM for final response...
+[10:39:35] 🏁 DONE Response sent. Length: 1358
+INFO:     127.0.0.1:50502 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+not a 200 response: 403 for URL https://indianexpress.com/article/technology/artificial-intelligence/gemini-3-pro-deepthink-google-ai-models-quick-guide-10381741/
+Redirecting https://bgr.com/2030982/generative-ui-gemini-3-pro-best-new-features/ -> https://www.bgr.com/2030982/generative-ui-gemini-3-pro-best-new-features/
 discarding data: None
 Connection pool is full, discarding connection: www.msn.com. Connection pool size: 1
 discarding data: None
-[21:04:46] 🕷️  SCRAPE Scraping Top 10 pages...
-[21:04:47] 📝 SCRAPING Content quality check:
-[21:04:47]    [1] ⚠️ FAILED (using snippet) | 임태희 교육감 “수능 영어 듣기 평가 폐지해야”...
-[21:04:47]    [2] ✅ SCRAPED (1570 chars) | 2026 수능 가채점 분석 결과 발표 …국․수․영․탐구 전년보다 체감 난...
-[21:04:47]    [3] ✅ SCRAPED (536 chars) | 이의제기 쏟아진 수능…평가원, 오늘 최종 정답 발표 - 중앙일보...
-[21:04:47]    [4] ✅ SCRAPED (1488 chars) | 정답 확정 하루 앞두고 수능 국어 '시끌'…평가 체계 검토 목소리도...
-[21:04:47]    [5] ✅ SCRAPED (647 chars) | 임태희 "수능 영어 듣기평가 실효성 의문…조속히 폐지해야"...
-[21:04:47]    [6] ⚠️ FAILED (using snippet) | 임태희 경기교육감 "수능 영어 듣기 평가 폐지 시급…대입 제도 개선 추진...
-[21:04:47]    [7] ✅ SCRAPED (2768 chars) | 광주시교육청, 수능 가채점 분석결과 발표…“참고 자료로만 활용”...
-[21:04:47]    [8] ✅ SCRAPED (1001 chars) | 수능 국어 ‘17번 칸트’·영어 ‘24번’ 정답 이의신청 모두 인정 .....
-[21:04:47]    [9] ✅ SCRAPED (3000 chars) | 중국 語文 교과의 成語 교육 현황 및 국어과 한자성어 교육에의 시사점: ...
-[21:04:47]    [10] ⚠️ FAILED (using snippet) | 2026 수능등급컷 원점수 (예상등급컷과 총평) : 네이버 블로그...
-[21:04:47] ✅ SCRAPE DONE 10 documents ready for 2nd reranking
-[21:04:47] ⚖️  RERANK 2 2차 리랭킹 (본문): 10 candidates → Top 3
-[21:04:47] 📊 SCORES 2 Top 3 Final Scores: ['-0.5850', '-0.7939', '-0.8843']
-[21:04:47] 🏆 FINAL Top 3 documents (content-based):
-[21:04:47]    [1] Score: -0.5850 | 정답 확정 하루 앞두고 수능 국어 '시끌'…평가 체계 검토 목소리도...
-[21:04:47]         URL: https://www.fnnews.com/news/202511241417065061
-[21:04:47]    [2] Score: -0.7939 | 임태희 교육감 “수능 영어 듣기 평가 폐지해야”...
-[21:04:47]         URL: https://www.msn.com/ko-kr/news/other/%EC%9E%84%ED%83%9C%ED%9D%AC-%EA%B5%90%EC%9C%A1%EA%B0%90-%EC%88%98%EB%8A%A5-%EC%98%81%EC%96%B4-%EB%93%A3%EA%B8%B0-%ED%8F%89%EA%B0%80-%ED%8F%90%EC%A7%80%ED%95%B4%EC%95%BC/ar-AA1Qqooe
-[21:04:47]    [3] Score: -0.8843 | 수능 국어 ‘17번 칸트’·영어 ‘24번’ 정답 이의신청 모두 인정 ......
-[21:04:47]         URL: https://www.hani.co.kr/arti/society/schooling/1231180.html
-[21:04:47] 📊 FINAL CONTEXT Total context length: 3130 characters
-[21:04:47] ⏱️  TIMING Intent: 25.63s | Query: 6.12s | Search: 2.58s | Total Prep: 34.33s
-[21:04:47] 📤 GENERATE Calling Main LLM for final response...
-[21:04:56] 🏁 DONE Response sent. Length: 3120
-INFO:     192.168.0.39:64303 - "POST /v1/chat/completions HTTP/1.1" 200 OK
-[21:06:00] 📥 REQUEST Incoming request for model: whatever
-[21:06:00] 🤔 INTENT Analyzing user intent with 8B model...
-[21:06:23] 💭 RAW 8B Output: <think>
-Okay, let's break down the user's question. They asked about the recent college entrance exa...
-[21:06:23] 🧠 REASON Okay, let's break down the user's question. They asked about the recent college entrance exam (수능) evaluation, how difficult it was, and the level of difficulty. 
-
-First, I need to determine if this requires external information. The user is asking for an evaluation of the exam, which likely involves analyzing the exam's difficulty, scoring, and any official reports or expert opinions. Since the exam is a specific event with a set date (recent), the details might not be common knowledge. 
-
-The user is asking for an assessment, which could involve looking at official sources, educational authorities' statements, or analyses from educational experts. The keywords here are "수능" (college entrance exam), "평가" (evaluation), "난이도" (difficulty). 
-
-Since the exam is recent, the information might not be widely available in general knowledge. Therefore, I need to check if there are official reports or analyses from educational authorities or reputable sources. 
-
-So, the answer would require searching for the evaluation of the recent college entrance exam, focusing on its difficulty level. The specific keywords are "수능 평가" and "난이도".
-[21:06:23] ✅ DECISION SEARCH REQUIRED
-[21:06:23] 📝 QUERY GEN Generating queries with Positive (8B) & Negative (0.6B) models...
-[21:06:35] 💾 DPO LOG Saved (Prompt, Chosen, Rejected) triplet.
-[21:06:35] 🤖 POSITIVE 8B Output: <think>
-Okay, the user wants me to generate three diverse search queries based on the reasoning about the recent college entrance exam evaluation. Let me start by understanding the context.
-
-The user mentioned the college entrance exam (수능) and its difficulty. The rules say if the topic is related to Korea, generate queries in Korean. Since 수능 is a Korean exam, I need to use Korean for the queries. Also, use specific keywords like proper nouns instead of full sentences. 
-
-First, I should identify the main keywords. The main topic is the evaluation of the exam, so "수능 평가" would be a key term. Then, the difficulty level is another aspect, so "난이도" is important. Maybe also include the year if relevant, but the user didn't specify a year, so maybe just the exam name. 
-
-The examples given use variations like "수능 평가 난이도" and "수능 평가 난이도". Wait, but the user wants three diverse queries. So I need to think of different combinations. Maybe include different aspects like "수능 평가 난이도" and "수능 평가 난이도 분석". Also, maybe use different terms for evaluation, like "수능 평가 결과" or "수능 평가 기준". 
-
-Wait, the examples had two queries for each topic. But the user wants three queries. Let me check the examples again. The first example had two queries, one in Korean and one in English. The second example also had two. But the user's current task is to generate three queries. So maybe the user wants three different variations. 
-
-So, possible queries could be:
-1. 수능 평가 난이도
-2. 수능 평가 난이도 분석
-3. 수능 평가 난이도 평가
-
-But I need to make sure they are diverse. Maybe include different terms like "수능 평가 난이도" and "수능 평가 난이도" again? Wait, no. Let me think of different angles. Maybe include the year, but the user didn't specify. Alternatively, use different verbs like "평가", "분석", "평가 기준". 
-
-Another approach: "수능 평가 난이도" is one query. Then "수능 평가 난이도 분석" as another. Third could be "수능 평가 난이도 평가". But maybe that's redundant. Alternatively, "수능 평가 난이도" and "수능 평가 난이도" again? No, that's not diverse. 
-
-Wait, the user's example for the iPhone 16 had two different queries: "아이폰 16 출시일" and "iPhone 16 release date". So, the first is in Korean, the second in English. So for the current case, since the topic is Korea, the queries should be in Korean. But the user's examples show that sometimes they have both Korean and English. Wait, the first example had two queries, one in Korean and one in English. The second example also had two. But the user's current task is to generate three queries. Wait, the user's instruction says "generate 3 diverse search queries" but the examples show two queries each. Maybe the user wants three queries in total, but the examples have two. Hmm, maybe the user made a mistake, but I should follow the instruction. 
-
-So, the user wants three queries. Let me think of three different variations. For example:
-
-1. 수능 평가 난이도
-2. 수능 평가 난이도 분석
-3. 수능 평가 난이도 평가
-
-But maybe that's not diverse enough. Alternatively, use different terms like "수능 평가 난이도" and "수능 평가 난이도" again? No. Maybe include the year if possible, but the user didn't mention it. Alternatively, use different keywords like "수능 평가 난이도" and "수능 평가 난이도" again. Wait, maybe I should check if there are other terms related to evaluation. For example, "수능 평가 난이도" and "수능 평가 난이도" again. Hmm, not helpful. 
-
-Alternatively, think of different aspects: "수능 평가 난이도" (evaluation difficulty), "수능 평가 난이도" (same as before), and "수능 평가 난이도" (same again). That's not diverse. 
-
-Wait, maybe the user wants three different queries, each with different keywords. For example:
-
-1. 수능 평가 난이도
-2. 수능 평가 난이도 분석
-3. 수능 평가 난이도 평가
-
-But that's three variations. Alternatively, maybe use different terms like "수능 평가 난이도" and "수능 평가 난이도" again. No. 
-
-Alternatively, think of different terms for evaluation. For example, "수능 평가 난이도" and "수능 평가 난이도" again. Not helpful. 
-
-I think the key is to use different combinations of keywords. So, the first query is "수능 평가 난이도", the second could be "수능 평가 난이도 분석", and the third could be "수능 평가 난이도 평가". That gives three different queries with slight variations. 
-
-Alternatively, maybe include "수능 평가 난이도" and "수능 평가 난이도" again. But that's not diverse. 
-
-I think that's the best approach. So the three queries would be:
-
-Query: 수능 평가 난이
-[21:06:35] 📋 PARSED Queries: ['<think>', 'So, possible queries could be:', '1. 수능 평가 난이도']
-[21:06:35] 🔎 SEARCH Executing SearXNG for: ['<think>', 'So, possible queries could be:', '1. 수능 평가 난이도']
-[21:06:37] 📦 SEARCH Found 32 unique candidates (after dedup).
-[21:06:37] 📋 RAW RESULTS Top 5 search results:
-[21:06:37]    [1] No one wants to think about taxes at year-end. Here's why yo... | https://www.msn.com/en-us/money/personalfinance/no-one-wants-to-think-about-taxes-at-year-end-heres-why-you-should/ar-AA1RqaVk
-[21:06:37]    [2] Russian disinformation targets German election campaign, say... | https://www.reuters.com/world/europe/russian-disinformation-targets-german-election-campaign-says-think-tank-2025-01-20/
-[21:06:37]    [3] Better off on benefits under Labour: Salary of £71,000 neede... | https://www.msn.com/en-xl/news/other/households-on-handouts-to-be-18000-better-off-than-families-on-modest-wages/ar-AA1RqlDw
-[21:06:37]    [4] Nvidia CEO: Humanoid robot revolution is closer than you thi... | https://www.reuters.com/technology/nvidia-ceo-humanoid-robot-revolution-is-closer-than-you-think-2025-03-19/
-[21:06:37]    [5] The 2025 hurricane season is over. It was worse than you mig... | https://www.usatoday.com/story/news/nation/2025/11/30/2025-atlantic-hurricane-season-ends/87455531007/
-[21:06:37] ⚖️  RERANK 1 1차 리랭킹 (snippet): 32 candidates → Top 10
-[21:06:37] 📊 SCORES 1 Top 10 Scores: ['0.0992', '-1.0020', '-1.0068', '-1.2646', '-2.1777', '-2.2070', '-2.9902', '-3.2500', '-3.3027', '-3.4277']
 Connection pool is full, discarding connection: www.msn.com. Connection pool size: 1
 discarding data: None
-discarding data: None
-Connection pool is full, discarding connection: www.msn.com. Connection pool size: 1
-discarding data: None
-Connection pool is full, discarding connection: www.msn.com. Connection pool size: 1
-discarding data: None
-[21:06:37] 🏆 RERANKED 1 Top 10 documents (snippet-based):
-[21:06:37]    [1] Score: 0.0992 | 매년 널뛰는 수능 난이도 왜?… N수생 규모·수준 가늠 어려워...
-[21:06:37]    [2] Score: -1.0020 | 역대급 난이도 기록한 2026 수능... 만점자 ‘O명’, 모두 의대 희망...
-[21:06:37]    [3] Score: -1.0068 | 수능 수학영역 난이도, 전문가들도 엇갈리네…“작년 수준 vs 수험생 체감 난도 높아”...
-[21:06:37]    [4] Score: -1.2646 | 초창기 수능 영어 '빈칸 추론' 문제는 이렇게 쉽게 나왔다고요?...
-[21:06:37]    [5] Score: -2.1777 | 서울대 교수마저 “그 수능 국어 문제는 오류... 정답이 2개다”...
-[21:06:37]    [6] Score: -2.2070 | 수능 출제위원장 “사탐런 유불리 없을 것…사교육 유리한 문항 배제”(종합)...
-[21:06:37]    [7] Score: -2.9902 | 'I think we have different tools' - Root confident...
-[21:06:37]    [8] Score: -3.2500 | 1초 :: 네이버 웹툰 - Naver...
-[21:06:37]    [9] Score: -3.3027 | (25년 11월) 파킹통장 금리비교. 1금융 SC제일은행 4.0%, 2금융 …...
-[21:06:37]    [10] Score: -3.4277 | KT 공유기 모뎀 (홈허브) 관리자 페이지 접속방법, 오류해결...
-[21:06:37] 🕷️  SCRAPE Scraping Top 10 pages...
-[21:06:38] 📝 SCRAPING Content quality check:
-[21:06:38]    [1] ⚠️ FAILED (using snippet) | 매년 널뛰는 수능 난이도 왜?… N수생 규모·수준 가늠 어려워...
-[21:06:38]    [2] ⚠️ FAILED (using snippet) | 역대급 난이도 기록한 2026 수능... 만점자 ‘O명’, 모두 의대 희...
-[21:06:38]    [3] ✅ SCRAPED (1520 chars) | 수능 수학영역 난이도, 전문가들도 엇갈리네…“작년 수준 vs 수험생 체감...
-[21:06:38]    [4] ⚠️ FAILED (using snippet) | 초창기 수능 영어 '빈칸 추론' 문제는 이렇게 쉽게 나왔다고요?...
-[21:06:38]    [5] ⚠️ FAILED (using snippet) | 서울대 교수마저 “그 수능 국어 문제는 오류... 정답이 2개다”...
-[21:06:38]    [6] ✅ SCRAPED (1345 chars) | 수능 출제위원장 “사탐런 유불리 없을 것…사교육 유리한 문항 배제”(종합...
-[21:06:38]    [7] ✅ SCRAPED (3000 chars) | 'I think we have different tools' - Root...
-[21:06:38]    [8] ✅ SCRAPED (104 chars) | 1초 :: 네이버 웹툰 - Naver...
-[21:06:38]    [9] ✅ SCRAPED (2384 chars) | (25년 11월) 파킹통장 금리비교. 1금융 SC제일은행 4.0%, 2금...
-[21:06:38]    [10] ✅ SCRAPED (1293 chars) | KT 공유기 모뎀 (홈허브) 관리자 페이지 접속방법, 오류해결...
-[21:06:38] ✅ SCRAPE DONE 10 documents ready for 2nd reranking
-[21:06:38] ⚖️  RERANK 2 2차 리랭킹 (본문): 10 candidates → Top 3
-[21:06:38] 📊 SCORES 2 Top 3 Final Scores: ['0.0993', '-0.5127', '-1.0039']
-[21:06:38] 🏆 FINAL Top 3 documents (content-based):
-[21:06:38]    [1] Score: 0.0993 | 매년 널뛰는 수능 난이도 왜?… N수생 규모·수준 가늠 어려워...
-[21:06:38]         URL: https://www.msn.com/ko-kr/news/national/%EB%A7%A4%EB%85%84-%EB%84%90%EB%9B%B0%EB%8A%94-%EC%88%98%EB%8A%A5-%EB%82%9C%EC%9D%B4%EB%8F%84-%EC%99%9C-n%EC%88%98%EC%83%9D-%EA%B7%9C%EB%AA%A8-%EC%88%98%EC%A4%80-%EA%B0%80%EB%8A%A0-%EC%96%B4%EB%A0%A4%EC%9B%8C/ar-AA1QxMXe
-[21:06:38]    [2] Score: -0.5127 | 수능 수학영역 난이도, 전문가들도 엇갈리네…“작년 수준 vs 수험생 체감 난도 높아”...
-[21:06:38]         URL: https://www.mk.co.kr/esg/news/view/2025/789858/
-[21:06:38]    [3] Score: -1.0039 | 역대급 난이도 기록한 2026 수능... 만점자 ‘O명’, 모두 의대 희망...
-[21:06:38]         URL: https://www.msn.com/ko-kr/news/other/%EC%97%AD%EB%8C%80%EA%B8%89-%EB%82%9C%EC%9D%B4%EB%8F%84-%EA%B8%B0%EB%A1%9D%ED%95%9C-2026-%EC%88%98%EB%8A%A5-%EB%A7%8C%EC%A0%90%EC%9E%90-o%EB%AA%85-%EB%AA%A8%EB%91%90-%EC%9D%98%EB%8C%80-%ED%9D%AC%EB%A7%9D/ar-AA1QHmUg
-[21:06:38] 📊 FINAL CONTEXT Total context length: 2541 characters
-[21:06:38] ⏱️  TIMING Intent: 22.62s | Query: 11.90s | Search: 3.71s | Total Prep: 38.23s
-[21:06:38] 📤 GENERATE Calling Main LLM for final response...
-[21:06:48] 🏁 DONE Response sent. Length: 2781
-INFO:     192.168.0.39:64447 - "POST /v1/chat/completions HTTP/1.1" 200 OK
-INFO:     Shutting down
-INFO:     Waiting for application shutdown.
-INFO:     Application shutdown complete.
-INFO:     Finished server process [49189]
+Connection pool is full, discarding connection: beebom.com. Connection pool size: 1
+[10:51:43] 📥 REQUEST Incoming request for model: gemini-3-pro
+[10:51:43] 🤔 INTENT Analyzing user intent with 8B model...
+[10:52:05] 💭 RAW 8B Output: <think>
+Okay, let's break down the user's request. They mentioned "gemini 3 pro" and are asking for ...
+[10:52:05] 🧠 REASON Okay, let's break down the user's request. They mentioned "gemini 3 pro" and are asking for evaluations of that model. First, I need to determine if this requires external information. The user is asking for an evaluation, which likely involves current opinions, performance metrics, or comparisons with other models.
+
+Since the user is asking about a specific model's evaluation, I should check if there's existing information on the Gemini 3 Pro. However, I might not have the latest data, especially if the model was recently released. The user might be looking for recent reviews, benchmarks, or user feedback. 
+
+I need to verify if "Gemini 3 Pro" is a real model. If it's a new release, my knowledge might be outdated. The keywords here are "Gemini 3 Pro" and "evaluation." I should consider searching for recent articles, tech reviews, or official announcements about this model. 
+
+Since the user is asking for evaluations, which can vary over time, it's important to check for the most recent information. If there's no existing data, the answer might be that the model is new and evaluations are not yet available. Therefore, a search is necessary to provide accurate and up-to-date information.
+[10:52:05] ✅ DECISION SEARCH REQUIRED
+[10:52:05] 📝 QUERY GEN Generating queries with Positive (8B) & Negative (0.6B) models...
+[10:52:06] 💾 DPO LOG Saved (Prompt, Chosen, Rejected) triplet.
+[10:52:06] 🤖 POSITIVE 8B Output: <think>
+</think>
+
+Query: Gemini 3 Pro evaluation  
+Query: Gemini 3 Pro performance  
+Query: Gemini 3 Pro comparison
+[10:52:06] 📋 PARSED Queries: ['Gemini 3 Pro evaluation', 'Gemini 3 Pro performance', 'Gemini 3 Pro comparison']
+[10:52:06] 🔎 SEARCH Executing SearXNG for: ['Gemini 3 Pro evaluation', 'Gemini 3 Pro performance', 'Gemini 3 Pro comparison']
+[10:52:08] 📦 SEARCH Found 18 unique candidates (after dedup).
+[10:52:08] 📋 RAW RESULTS Top 5 search results:
+[10:52:08]    [1] Gemini Daily Horoscope - Astrology Answers... | https://www.astrologyanswers.com/horoscopes/gemini-daily-horoscope/
+[10:52:08]    [2] Gemini Zodiac Sign - Astrology Answers... | https://www.astrologyanswers.com/zodiac-signs/gemini/
+[10:52:08]    [3] Google’s Gemini 3 Pro: Better than mid... | https://www.msn.com/en-us/news/other/google-s-gemini-3-pro-better-than-mid/ar-AA1QUzpv
+[10:52:08]    [4] Google Unveils Gemini 3 Pro with Benchmark-Breaking Performa... | https://www.unite.ai/google-unveils-gemini-3-pro-with-benchmark-breaking-performance/
+[10:52:08]    [5] Grok-4 Hits 126 IQ and Challenges Gemini 3 Pro in New Tracki... | https://www.msn.com/en-gb/money/other/grok-4-hits-126-iq-and-challenges-gemini-3-pro-in-new-trackingai-ranking/ar-AA1R7qSA
+[10:52:08] ⚖️  RERANK 1 1차 리랭킹 (snippet): 18 candidates → Top 10
+[10:52:08] 📊 SCORES 1 Top 10 Scores: ['0.4043', '0.0029', '0.0020', '-0.2037', '-0.2247', '-0.4001', '-0.5615', '-0.5620', '-0.6162', '-0.6216']
+[10:52:08] 🏆 RERANKED 1 Top 10 documents (snippet-based):
+[10:52:08]    [1] Score: 0.4043 | Grok-4 Hits 126 IQ and Challenges Gemini 3 Pro in ...
+[10:52:08]    [2] Score: 0.0029 | Google Unveils Gemini 3 Pro with Benchmark-Breakin...
+[10:52:08]    [3] Score: 0.0020 | Google's Gemini 3 Pro AI is here: How does it fare...
+[10:52:08]    [4] Score: -0.2037 | Google’s Gemini 3 Pro: Better than mid...
+[10:52:08]    [5] Score: -0.2247 | Gemini 3 vs Gemini 3 Pro vs Gemini 3 DeepThink: A ...
+[10:52:08]    [6] Score: -0.4001 | DeepSeek’s New AI Model Achieves Gold-Level Result...
+[10:52:08]    [7] Score: -0.5615 | Deepseek Releases Deepseek-V3.2-Speciale That Comp...
+[10:52:08]    [8] Score: -0.5620 | Gemini 3 Pro vs ChatGPT 5.1: Google Has Cracked th...
+[10:52:08]    [9] Score: -0.6162 | Generative UI Is One Of Gemini 3 Pro's Best New Fe...
+[10:52:08]    [10] Score: -0.6216 | ‘Holy shit’: Gemini 3 is winning the AI race — for...
+[10:52:08] 🕷️  SCRAPE Scraping Top 10 pages...
+[10:52:09] 📝 SCRAPING Content quality check:
+[10:52:09]    [1] ⚠️ FAILED (using snippet) | Grok-4 Hits 126 IQ and Challenges Gemini...
+[10:52:09]    [2] ✅ SCRAPED (3000 chars) | Google Unveils Gemini 3 Pro with Benchma...
+[10:52:09]    [3] ⚠️ FAILED (using snippet) | Google's Gemini 3 Pro AI is here: How do...
+[10:52:09]    [4] ⚠️ FAILED (using snippet) | Google’s Gemini 3 Pro: Better than mid...
+[10:52:09]    [5] ⚠️ FAILED (using snippet) | Gemini 3 vs Gemini 3 Pro vs Gemini 3 Dee...
+[10:52:09]    [6] ✅ SCRAPED (1760 chars) | DeepSeek’s New AI Model Achieves Gold-Le...
+[10:52:09]    [7] ✅ SCRAPED (3000 chars) | Deepseek Releases Deepseek-V3.2-Speciale...
+[10:52:09]    [8] ✅ SCRAPED (3000 chars) | Gemini 3 Pro vs ChatGPT 5.1: Google Has ...
+[10:52:09]    [9] ✅ SCRAPED (3000 chars) | Generative UI Is One Of Gemini 3 Pro's B...
+[10:52:09]    [10] ✅ SCRAPED (3000 chars) | ‘Holy shit’: Gemini 3 is winning the AI ...
+[10:52:09] ✅ SCRAPE DONE 10 documents ready for 2nd reranking
+[10:52:09] ⚖️  RERANK 2 2차 리랭킹 (본문): 10 candidates → Top 3
+[10:52:09] 📊 SCORES 2 Top 3 Final Scores: ['1.5723', '0.8936', '0.4058']
+[10:52:09] 🏆 FINAL Top 3 documents (content-based):
+[10:52:09]    [1] Score: 1.5723 | Google Unveils Gemini 3 Pro with Benchmark-Breakin...
+[10:52:09]         URL: https://www.unite.ai/google-unveils-gemini-3-pro-with-benchmark-breaking-performance/
+[10:52:09]    [2] Score: 0.8936 | ‘Holy shit’: Gemini 3 is winning the AI race — for...
+[10:52:09]         URL: https://www.theverge.com/report/827555/google-gemini-3-is-winning-the-ai-race-for-now
+[10:52:09]    [3] Score: 0.4058 | Grok-4 Hits 126 IQ and Challenges Gemini 3 Pro in ...
+[10:52:09]         URL: https://www.msn.com/en-gb/money/other/grok-4-hits-126-iq-and-challenges-gemini-3-pro-in-new-trackingai-ranking/ar-AA1R7qSA
+[10:52:09] 📊 FINAL CONTEXT Total context length: 6697 characters
+[10:52:09] ⏱️  TIMING Intent: 22.64s | Query: 0.61s | Search: 3.29s | Total Prep: 26.54s
+[10:52:09] 📤 GENERATE Calling Main LLM for final response...
+[10:52:19] 🏁 DONE Response sent. Length: 4246
+INFO:     127.0.0.1:41070 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48910 - "GET /health HTTP/1.1" 404 Not Found
