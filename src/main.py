@@ -17,7 +17,7 @@ from src.utils.config import get_config
 from src.utils.logging import setup_logging
 
 
-async def main():
+def main():
     """Main application entry point."""
     # Load configuration
     config_manager = get_config()
@@ -49,4 +49,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
