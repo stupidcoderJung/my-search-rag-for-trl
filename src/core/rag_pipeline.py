@@ -358,11 +358,11 @@ class RAGPipeline:
             "1. Determine if the user's request requires external information (search) or if it can be answered directly.\n"
             "2. If search is needed, explain WHAT needs to be searched and WHY. Identify specific keywords (proper nouns).\n"
             "3. If no search is needed (greeting, small talk, general knowledge), output 'Action: PASS'.\n\n"
-            "IMPORTANT: Output your internal thought process inside <thinking> tags.\n"
+            "IMPORTANT: Output your internal thought process inside <think> tags.\n"
             "Example:\n"
-            "<thinking>\n"
+            "<think>\n"
             "User is asking about the weather. I need to check the forecast for Seoul.\n"
-            "</thinking>\n\n"
+            "</think>\n\n"
             "Conversation History:\n"
         )
 
@@ -387,13 +387,13 @@ class RAGPipeline:
                 else f"Output: {content}",
             )
 
-            # Extract thinking
-            think_pattern = re.compile(r"<thinking>(.*?)</thinking>", re.DOTALL)
+            # Extract <think> reasoning (fallback to <thinking> for compatibility)
+            think_pattern = re.compile(r"<(think|thinking)>(.*?)</\\1>", re.DOTALL)
             match = think_pattern.search(content)
 
             reasoning = ""
             if match:
-                reasoning = match.group(1).strip()
+                reasoning = match.group(2).strip()
             else:
                 reasoning = content
 
@@ -455,9 +455,9 @@ class RAGPipeline:
             call_model(self.negative_router_client, self.router_model_name_negative),
         )
 
-        # Clean thinking tags from chosen_text for DPO logging
+        # Clean <think> tags from chosen_text for DPO logging (backwards compatible)
         clean_chosen_text = re.sub(
-            r"<thinking>.*?</thinking>", "", chosen_text, flags=re.DOTALL
+            r"<(think|thinking)>.*?</\\1>", "", chosen_text, flags=re.DOTALL
         ).strip()
 
         # Log DPO Data
@@ -475,9 +475,9 @@ class RAGPipeline:
         # Process Chosen Text (Positive)
         self.log_step("🤖 POSITIVE 8B", f"Output: {chosen_text}")
 
-        # thinking 태그 제거 (대소문자 무시, 더 안전한 정규식)
+        # Remove <think> tags (case-insensitive, supports legacy <thinking>)
         text = re.sub(
-            r"<thinking>.*?</thinking>",
+            r"<(think|thinking)>.*?</\\1>",
             "",
             chosen_text,
             flags=re.DOTALL | re.IGNORECASE,
@@ -570,8 +570,8 @@ class RAGPipeline:
                 if web_context
                 else orig_sys
             )
-            # Add instruction to avoid thinking tags in the final response
-            final_system_prompt = new_sys + "\n\nIMPORTANT: Do NOT include any internal thinking process or <thinking> tags in your response. Provide only the final answer."
+            # Add instruction to avoid think tags in the final response
+            final_system_prompt = new_sys + "\n\nIMPORTANT: Do NOT include any internal thinking process or <think> tags in your response. Provide only the final answer."
             final_messages.append({"role": "system", "content": final_system_prompt})
             final_messages.extend(session_messages[1:])
         else:
@@ -581,11 +581,68 @@ class RAGPipeline:
                 if web_context
                 else base_sys
             )
-            # Add instruction to avoid thinking tags in the final response
-            final_system_prompt = new_sys + "\n\nIMPORTANT: Do NOT include any internal thinking process or <thinking> tags in your response. Provide only the final answer."
+            # Add instruction to avoid think tags in the final response
+            final_system_prompt = new_sys + "\n\nIMPORTANT: Do NOT include any internal thinking process or <think> tags in your response. Provide only the final answer."
             final_messages.append({"role": "system", "content": final_system_prompt})
             final_messages.extend(session_messages)
 
         self.log_step("📤 GENERATE", "Calling Main LLM for final response...")
 
         return request_id, created_time, final_messages, reasoning
+
+    def extract_reasoning_to_openai_fields(
+        self, content: str, intent_reasoning: str = ""
+    ) -> Tuple[str, str]:
+        """Split <think> content into reasoning and cleaned content for OpenAI schema."""
+
+        think_pattern = re.compile(
+            r"<(think|thinking)>(.*?)</\\1>", re.DOTALL | re.IGNORECASE
+        )
+        match = think_pattern.search(content)
+
+        reasoning = intent_reasoning or ""
+        clean_content = content
+
+        if match:
+            final_reasoning = match.group(2).strip()
+            clean_content = think_pattern.sub("", content).strip()
+
+            if reasoning:
+                reasoning = (
+                    f"[Intent Analysis]\n{reasoning}\n\n[Final Answer Reasoning]\n{final_reasoning}"
+                )
+            else:
+                reasoning = final_reasoning
+        elif intent_reasoning:
+            reasoning = intent_reasoning
+
+        return clean_content.strip(), reasoning
+
+    def format_openai_response(
+        self,
+        response: Any,
+        request_id: str,
+        created_time: int,
+        model_name: str,
+        intent_reasoning: str = "",
+    ) -> Dict[str, Any]:
+        """Convert a main model response to OpenAI format with reasoning content."""
+
+        resp_dict = response.model_dump()
+        resp_dict["id"] = request_id
+        resp_dict["created"] = created_time
+        resp_dict["model"] = model_name
+        resp_dict["object"] = "chat.completion"
+
+        message = resp_dict["choices"][0]["message"]
+        content = message.get("content", "") or ""
+
+        clean_content, reasoning = self.extract_reasoning_to_openai_fields(
+            content, intent_reasoning
+        )
+
+        message["content"] = clean_content
+        if reasoning:
+            message["reasoning_content"] = reasoning
+
+        return resp_dict
