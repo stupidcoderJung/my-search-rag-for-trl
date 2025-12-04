@@ -1,0 +1,13 @@
+# Development environment configuration
+system:
+  log_level: "DEBUG"
+
+server:
+  reload: true
+  workers: 1
+  log_level: "debug"
+
+# More verbose logging for development
+logging:
+  console_level: "DEBUG"
+  file_level: "DEBUG"

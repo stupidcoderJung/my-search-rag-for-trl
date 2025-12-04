@@ -1,0 +1,65 @@
+# Base configuration for serving_exam project
+project:
+  name: "serving_exam"
+  version: "1.0.0"
+  description: "TRL 디스틸레이션 교육용 프로젝트"
+
+# System settings
+system:
+  python_version: "3.12"
+  device_priority: ["cuda", "mps", "cpu"]
+  random_seed: 42
+  log_level: "INFO"
+
+# Path settings
+paths:
+  data_root: "./data"
+  models_root: "./models"
+  results_root: "./results"
+  logs_root: "./logs"
+  cache_root: "./cache"
+
+# Reranker model configuration
+reranker:
+  model_name: "jinaai/jina-reranker-v2-base-multilingual"
+  device: "cuda"  # Will be auto-detected
+  max_length: 1024
+
+# API clients configuration
+api_clients:
+  main_llm:
+    base_url: "http://127.0.0.1:8000/v1"
+    model_name: "Qwen/Qwen3-8B-AWQ"
+    api_key: "EMPTY"
+    timeout: 30
+    max_retries: 3
+  
+  router_llm:
+    base_url: "http://127.0.0.1:8000/v1"
+    model_name: "Qwen/Qwen3-8B-AWQ"
+    api_key: "EMPTY"
+    timeout: 30
+    max_retries: 3
+  
+  negative_router_llm:
+    base_url: "http://127.0.0.1:8002/v1"
+    model_name: "unsloth/Qwen3-0.6B-GGUF:Q4_K_XL"
+    api_key: "EMPTY"
+    timeout: 30
+    max_retries: 3
+
+# Search configuration
+search:
+  searxng_url: "http://127.0.0.1:8081/search"
+  max_results_per_query: 15
+  first_rerank_k: 10
+  final_k_context: 3
+  timeout: 10.0
+
+# Server configuration
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  reload: false
+  log_level: "info"
