@@ -44,6 +44,13 @@
 - [핵심 폴더 요약](./critical-folders-summary.md)
 - [기존 문서 인벤토리](./existing-documentation-inventory.md)
 
+## Deep-Dive Documentation
+
+Detailed exhaustive analysis of specific areas:
+
+- [RAG 파이프라인 Deep-Dive](./deep-dive-rag-파이프라인.md) - RAG 파이프라인 핵심 비즈니스 로직 분석 (1 파일, 592 LOC) - Generated 2025-12-04
+- [메인 채팅 완료 API Deep-Dive](./deep-dive-메인-채팅-완료-api.md) - OpenAI 호환 채팅 API 분석 (1 파일, 713 LOC) - Generated 2025-12-04
+
 ## 기존 문서
 
 - [README.md](../README.md) - 프로젝트 루트 (빈 파일)

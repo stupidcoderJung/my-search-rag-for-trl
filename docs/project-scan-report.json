@@ -118,7 +118,17 @@
     "architecture.md",
     "project-overview.md",
     "component-inventory.md",
-    "index.md"
+    "index.md",
+    "deep-dive-rag-파이프라인.md"
   ],
-  "resume_instructions": "Starting from step 2"
+  "resume_instructions": "Starting from step 2",
+  "deep_dive_targets": [
+    {
+      "target_name": "RAG 파이프라인",
+      "target_path": "src/core/",
+      "files_analyzed": 1,
+      "output_file": "deep-dive-rag-파이프라인.md",
+      "timestamp": "2025-12-04T00:00:00Z"
+    }
+  ]
 }
